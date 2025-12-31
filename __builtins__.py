@@ -2,8 +2,10 @@
 # Note that the games language is not Python and these definitions are only an approximation.
 # Contributed by @Noon, @KlingonDragon, @dieckie and @Flekay on the TFWR Discord server.
 
-from typing import Any, Optional, Iterable, Tuple, Dict
-from builtins import type, bool, int, float, str, list, set, dict
+# More changes applied on https://github.com/jetack/the-farmer-was-replaced-template
+
+from builtins import bool, dict, float, int, list, set, str, tuple, type
+from collections.abc import Iterable
 
 
 # -------------------------------------------------------------------------------
@@ -52,6 +54,7 @@ class Items:
 # -------------------------------------------------------------------------------
 class Hat:
     """A member of the Hats class"""
+
 
 class Hats:
     Brown_Hat: Hat
@@ -132,9 +135,11 @@ class Hats:
     Wood_Trophy_Hat: Hat
     """A wooden trophy hat."""
 
+
 # -------------------------------------------------------------------------------
 class Leaderboard:
     """A member of the Leaderboards class"""
+
 
 class Leaderboards:
     Cactus: Leaderboard
@@ -185,9 +190,11 @@ class Leaderboards:
     Wood_Single: Leaderboard
     """Farm 500 000 000 wood with a single drone on an 8x8 farm."""
 
+
 # -------------------------------------------------------------------------------
 class Entity:
     """A member of the Entities Class"""
+
 
 class Entities:
     Apple: Entity
@@ -520,6 +527,7 @@ def move(direction: Direction) -> bool:
     ```
     """
     ...
+
 
 # -------------------------------------------------------------------------------
 def can_move(direction: Direction) -> bool:
@@ -862,7 +870,9 @@ def num_items(item: Item) -> float:
 
 
 # -------------------------------------------------------------------------------
-def get_cost(thing: Entity | Item | Unlock, level: Optional[int] = None) -> Dict[Item, float] | None:
+def get_cost(
+    thing: Entity | Item | Unlock, level: int | None = None
+) -> dict[Item, float] | None:
     """
     Gets the cost of a `thing`
 
@@ -904,7 +914,7 @@ def clear() -> None:
 
 
 # -------------------------------------------------------------------------------
-def get_companion() -> Tuple[Entity, Tuple[int, int]] | None:
+def get_companion() -> tuple[Entity, tuple[int, int]] | None:
     """
     Get the companion preference of the plant under the drone.
 
@@ -961,7 +971,7 @@ def num_unlocked(thing: Unlock | Entity | Ground | Item) -> int:
 
 
 # -------------------------------------------------------------------------------
-def measure(direction: Optional[Direction] = None) -> float | Tuple[int, int] | None:
+def measure(direction: Direction | None = None) -> float | tuple[int, int] | None:
     """
     Can measure some values on some entities. The effect of this depends on the entity.
 
@@ -1005,7 +1015,14 @@ def leaderboard_run(leaderboard: Leaderboard, file_name: str, speedup: float) ->
 
 
 # -------------------------------------------------------------------------------
-def simulate(filename: str, sim_unlocks: Dict[Unlocks, float] | Iterable[Unlocks] | type[Unlocks], sim_items: Dict[Item, float], sim_globals: Dict[str, Any], seed: float, speedup: float) -> float:
+def simulate(
+    filename: str,
+    sim_unlocks: dict[Unlocks, float] | Iterable[Unlocks] | type[Unlocks],
+    sim_items: dict[Item, float],
+    sim_globals: dict[str, Any],
+    seed: float,
+    speedup: float,
+) -> float:
     """
     Starts a simulation for the leaderboard using the specified `file_name` as a starting point.
 
@@ -1093,7 +1110,7 @@ def len(obj):
 
 
 # -------------------------------------------------------------------------------
-def range(start, stop=None, step=1):
+def range(start, stop=None, step=1) -> Iterable[int]:
     """
     Returns a sequence of numbers from start (inclusive) to stop (exclusive).
 
@@ -1255,6 +1272,7 @@ def wait_for(drone: Any) -> Any:
     """
     ...
 
+
 # -------------------------------------------------------------------------------
 def has_finished(drone: Any) -> Any:
     """
@@ -1274,6 +1292,7 @@ def has_finished(drone: Any) -> Any:
     """
     ...
 
+
 # -------------------------------------------------------------------------------
 def max_drones() -> int:
     """
@@ -1289,6 +1308,7 @@ def max_drones() -> int:
     ```
     """
     ...
+
 
 # -------------------------------------------------------------------------------
 def num_drones() -> int:
